@@ -30,7 +30,7 @@ CREATE VIEW music_db.artist_public AS
 SELECT artist_id, artist_name, monthly_listener
 FROM music_db.artist;
 
--- user1 can read through the view only (user1 is created above)
+-- user1 can read through the view only
 GRANT SELECT ON music_db.artist_public
 TO 'user1'@'localhost';
 
