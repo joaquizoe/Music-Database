@@ -25,6 +25,13 @@ SELECT * FROM music_db.Artist;
 REVOKE SELECT ON music_db.artist
 FROM 'user1'@'localhost';
 
+SHOW TABLES FROM music_db;
+CREATE TABLE music_db.Artist (
+    artist_id INT AUTO_INCREMENT PRIMARY KEY,
+    artist_name VARCHAR(40),
+    monthly_listener INT
+);
+
 -- view exposing only selected artist columns
 CREATE VIEW music_db.artist_public AS
 SELECT artist_id, artist_name, monthly_listener
@@ -34,6 +41,8 @@ FROM music_db.artist;
 GRANT SELECT ON music_db.artist_public
 TO 'user1'@'localhost';
 
--- insert goes to the base table, not the view
+-- insert goes to the base table
 INSERT INTO music_db.artist (artist_name, monthly_listener)
-VALUES ('New Artist', 100);
+VALUES ('diva', 100); 
+
+SHOW TABLES FROM music_db;

@@ -5,7 +5,7 @@
 | Songs | 5,000 |
 | Ratings | 50,000 |
 | Ratings with workout rating ≥ 7 | 40% → 20,000 |
-| Each rating references exactly one song | Yes (equi-join on `song_id`) |
+| Each rating references exactly one song | Yes (join on `song_id`) |
 
 Plan 1: Join first, then filter
 
@@ -13,14 +13,14 @@ $$
 |\text{Songs}| \times |\text{Ratings}| = 5{,}000 \times 50{,}000 = 2.5 \times 10^{8}
 $$
 
-Only 20,000 of these pairs survive the filter.
+The equi-join on `song_id` matches each rating to exactly one song, so the join output is 50,000 rows. The filter `workout_rating >= 7` then keeps 20,000 of them.
 
 Plan 2: Filter first, then join
 
 1. Apply `σ workout_rating >= 7` to Ratings → **20,000 rows**.
 2. Join the 20,000 rows with Songs.
 
-Pairs compared in the join:**
+Pairs compared in the join:
 
 $$
 20{,}000 \times 5{,}000 = 1 \times 10^{8}
@@ -36,7 +36,7 @@ Comparison
 | Rows entering the join | 50,000 ratings × 5,000 songs | 20,000 ratings × 5,000 songs |
 | Pairs compared (nested-loop join) | 2.5 × 10⁸ | 1 × 10⁸ |
 | Rows after the rating filter | 20,000 | 20,000 (filter applied earlier) |
-| Intermediate result size | Up to 2.5 × 10⁸ pairs | At most 20,000 ratings |
+| Intermediate result size | 50,000 joined rows | At most 20,000 rows |
 
 Conclusion
 
